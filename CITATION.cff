@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this manuscript source or verification archive, please cite it as below."
+title: "Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "MIT"
+type: software
+authors:
+  - family-names: "Silver"
+    given-names: "David H."
+    affiliation: "Remiza, Poughkeepsie, NY, USA"
+    email: "david@remiza.ai"
+    orcid: "https://orcid.org/0000-0002-3071-304X"
+keywords:
+  - "Lieb's conjecture"
+  - "Marcus block-permanent conjecture"
+  - "permanental dominance"
+  - "generalized matrix functions"
+  - "positive semidefinite matrices"
+  - "permutation groups"
+  - "interval arithmetic"
+abstract: >-
+  Manuscript source, zero-float Python 3.11 standard-library verification certificates,
+  generated metrics and booktabs tables, and publication figures establishing Lieb's
+  permanental dominance conjecture for every complex Hermitian positive semidefinite
+  matrix of rank at most four across all dimensions, subgroups, and irreducible
+  characters (with diagonal and wreath private-PSD lifts), linear-rank signed and
+  strong modulus cubic Marcus inequalities (rank <= 313b/500 signed and rank <= 29b/50
+  modulus), unrestricted strong modulus cubic Marcus through six blocks, and all-rank
+  spectral regimes.

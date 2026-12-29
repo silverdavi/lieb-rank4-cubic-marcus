@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+  \centering
+  \begin{threeparttable}
+  \caption{Summary of proved theorems, regimes, and verification certificates.}
+  \label{tab:summary}
+  \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r r@{}}
+    \toprule
+    Result & Statement and regime & Certificate size & Verified slack \\
+    \midrule
+    Theorem~\ref{thm:rank4} & Generalized Lieb, all \(n, H \le S_n, \chi\), \(\rank(A) \le 4\) & 11{,}506 configs & \(986{,}937\) ppm\tnote{a} \\
+    Corollary~\ref{cor:diag-extension} & Rank-4 core plus nonnegative diagonal \(D\) (all \(H\)) & 3 exact witnesses & \(\le 0.3650\) \\
+    Corollary~\ref{cor:private-psd} & Rank-4 core plus private PSD blocks (\(S_a \wr S_b\)) & \(S_3 \wr S_3\) witness & \(0.4189\) \\
+    Theorem~\ref{thm:cubic-linear}(a) & Signed cubic Marcus, \(\rank(A) \le \frac{313}{500}b\) & 114{,}456 nodes & \(5317/6250000\) \\
+    Theorem~\ref{thm:cubic-linear}(b) & Modulus cubic Marcus, \(\rank(A) \le \frac{29}{50}b\) & 4{,}097 rects & \(2{,}000{,}133{,}913\times 10^{-12}\) \\
+    Theorem~\ref{thm:cubic-linear}(c) & Wreath \((b,0,0)\) at \(\frac{313}{500}b\); all \(H \le S_3\wr S_b\) at \(\frac{9}{25}b\) & Exact tail + scalar & \(67/6250000\,b\) \\
+    Theorem~\ref{thm:modulus-b6} & Strong modulus cubic Marcus, \(b \le 6\) (all ranks) & 5{,}092 vertices & \(32{,}591{,}497{,}289{,}820\)\tnote{b} \\
+    Theorem~\ref{thm:modulus-b6} & Signed cubic Marcus at \(b = 7\), band \([\frac{9}{25}, \frac{1}{2}]\) & 12 Bernstein checks & \(28789/1025000\) \\
+    Proposition~\ref{prop:spectral} & \(\sum \Pi_i \preceq \frac{43}{15}I\), 2-core \(\rho \le 1\), \(\delta(R) \le \frac{1}{2}\) & 8{,}000 intervals & \(< 1\) \\
+    \bottomrule
+  \end{tabularx}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item[a] Worst-case raw-order ratio among \(\mathrm{PRIM}(5\text{--}12,2)\); all ratios lie below the \(1{,}000{,}000\) ppm validity limit.
+    \item[b] Exact minimum of \(15 \times 10^{12} F\) over all 12{,}966{,}778 vertex pairs.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

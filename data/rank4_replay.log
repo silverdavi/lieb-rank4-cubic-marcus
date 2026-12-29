@@ -1,0 +1,80 @@
+=== Stage 1: cert/replay.sh ===
+cycle 5 field 2 dimensions [0, 1, 4, 5]
+cycle 5 field 3 dimensions [0, 1, 4, 5]
+cycle 7 field 2 dimensions [0, 1, 3, 4, 6, 7]
+squared matching 2 [1, 1]
+squared matching 3 [1, 5]
+squared matching 4 [1, 14, 9]
+cubic scale bound 6085848267289659793/5242880000000000 R4(15) floor 1216 ratio upper ppm 954266
+three fours 47
+binary 6 projection 1 ratio upper ppm 812705
+binary 7 projection 4 ratio upper ppm 921229
+binary 7 projection 0 ratio upper ppm 362462
+four triples, twice the nonzero sector upper ppm 851495
+eight pairs log margins ppm 39050 299087
+terminal configurations 11506 {10: 3, 11: 6, 12: 10, 13: 12, 14: 18, 15: 27, 16: 35, 17: 48, 18: 68, 19: 81, 20: 124, 21: 151, 22: 205, 23: 253, 24: 357, 25: 435, 26: 591, 27: 738, 28: 961, 29: 1205, 30: 1626, 31: 1958, 32: 2594}
+ledger {'graph': 10, 'joint order': 11385, 'quotient order': 35, 'small links': 7, 'refined order': 45, 'repeated marked': 7, 'faithful five': 8, 'affine nine': 3, 'five pairs': 2, 'affine eight': 1, 'wreath Cauchy': 15, 'two primitive blocks': 5}
+((6, 2), (6, 2)) [(6, 1, 1), (6, 1, 2), (6, 2, 1), (8, 1, 1)]
+((6, 2), (8, 2)) [(6, 1, 1), (6, 1, 2), (6, 2, 1), (8, 1, 1)]
+((6, 2), (9, 3)) [(6, 1, 1), (6, 1, 2), (6, 1, 3), (6, 1, 4), (6, 2, 1), (6, 2, 2), (6, 4, 1), (8, 1, 1), (8, 1, 2), (8, 1, 3), (8, 2, 1), (8, 3, 1), (12, 1, 1), (12, 1, 2), (12, 2, 1), (16, 1, 1)]
+((8, 2), (8, 2)) [(6, 1, 1)]
+((8, 2), (9, 3)) [(6, 1, 1), (6, 1, 2), (6, 1, 3), (6, 2, 1), (8, 1, 1)]
+((6, 2), (12, 3)) [(6, 1, 1), (6, 1, 2), (6, 2, 1), (8, 1, 1)]
+((9, 3), (9, 3)) [(6, 1, 1), (6, 1, 2), (6, 1, 3), (6, 2, 1), (6, 3, 1), (8, 1, 1), (8, 1, 2), (8, 2, 1), (9, 1, 1), (12, 1, 1)]
+small quotient checks {'S3 top': 25, '2-group': 13, 'index four': 1, 'order twelve': 4, '3-group': 1}
+fidelity floor 841/375
+four-letter blocks 4 {'boxes': 874, 'depth': 25}
+four-letter blocks 5 {'boxes': 6571, 'depth': 35}
+four-letter blocks 6 {'boxes': 22403, 'depth': 43}
+coset cover 2 [222901, 22820, 67648, 20983]
+coset cover 3 [5737, 879, 1862, 128]
+five blocks of five {'boxes': 34230, 'depth': 38}
+PASS
+private diagonal increments and 3I-J direct sums passed
+convex numerator degree, floor minimum x10^6 10 84924
+tangent 6 lower intercept and slope interval x10^6 floored 319976 1968898 1968898
+rank slope 491/1000 tangent 6 point 6 log slack x10^6 floored 85
+rank slope 491/1000 tangent 6 point 15/2 log slack x10^6 floored 15642
+tangent 9 lower intercept and slope interval x10^6 floored 1167412 2203057 2203057
+rank slope 491/1000 tangent 9 point 15/2 log slack x10^6 floored 22066
+rank slope 491/1000 tangent 9 point 9 log slack x10^6 floored 1162
+quadratic-charge constant in (9579/10000,9580/10000), endpoint coefficient > 1/5
+single-root constant in (8368/10000,8369/10000), explicit slack x10^6 964128
+one-root upper certificate 480 252 log gap below -43
+one-root upper certificate 2160 744 log gap below -890
+paired competing-axis bonus J(7,7,1) exceeds 21/100
+paired b 8 mismatch counts [4, 0, 104, 352, 1704, 5120, 10984, 13920, 8132] log gaps x10^6 center, pair, six axes 1545644 87999 468301
+paired b 9 mismatch counts [8, 0, 264, 1008, 5688, 20352, 55560, 102096, 116112, 61792] log gaps x10^6 center, pair, six axes 2056911 376416 122874
+uniform smoothed ratio exceeds 5 at 6 8 log bound x10^6 1667496
+uniform smoothed ratio exceeds 22 at 6 9 log bound x10^6 3106293
+r,b,a,d,c 4 6 5 8 359/1000 margin 1/100 curvature 0 cap 1 floor(10^6 (L-C)) 1931724
+  off degree 26 leaves 3 depth 2 floor(10^6 min coefficient) 2069
+  diag degree 26 leaves 4 depth 3 floor(10^6 min coefficient) 2608
+r,b,a,d,c 5 8 6 13 319/1000 margin 1/100 curvature 0 cap 1 floor(10^6 (L-C)) 2675516
+  all degree 38 leaves 1 depth 0 floor(10^6 min coefficient) 195534
+r,b,a,d,c 6 10 7 20 32/125 margin 1/100 curvature 0 cap 1 floor(10^6 (L-C)) 2491403
+  all degree 54 leaves 1 depth 0 floor(10^6 min coefficient) 19406
+linear density rank,b 3 5 log margin x10^6 floored 131866
+linear density rank,b 3 6 log margin x10^6 floored 1809135
+linear density rank,b 4 7 log margin x10^6 floored 53787
+linear density rank,b 4 8 log margin x10^6 floored 1654667
+linear density rank,b 5 9 log margin x10^6 floored 653
+linear density rank,b 5 10 log margin x10^6 floored 1519443
+linear density rank,b 6 12 log margin x10^6 floored 1307139
+r,b,a,d,c 6 11 7 20 117/500 margin 1 curvature 0 cap 1 floor(10^6 (L-C)) 4190411
+  all degree 54 leaves 1 depth 0 floor(10^6 min coefficient) 480803
+rank 4 b=5 integer grid 2048 boxes 310369 depth 34 pruning [449, 312, 119892, 34532]
+PASS
+=== Stage 2: cert/diag82_prim_and_diag_lift.py ===
+DIAG(8,2) CS ratio upper ppm: 370449
+DIAG(8,2) Bregman-Minc m=8 boxes: 820 ppm: 269500
+PRIM(5..12,2) raw order worst ppm: 986937 {5: 882964, 6: 986937, 7: 198730, 8: 181862, 9: 19058, 10: 1404, 11: 504, 12: 337}
+COR1 D4_n6_rho2 n=6 rank_B=4 rank_A=6 subsets=64 irrep_terms=73 margin=1608767793/39062500
+COR1 S5_n5_irrep32 n=5 rank_B=4 rank_A=5 subsets=32 irrep_terms=57 margin=35310456/1953125
+COR1 S3xC2D4_n7_rho2 n=7 rank_B=4 rank_A=7 subsets=128 irrep_terms=156 margin=13101788011/146484375
+COR2 S_3wrS_3 rank_B=4 rank_A=9 per_M=2907342336170331/125000000000 per_abs_M_hi=3634177922876327329/156250000000000 per_A=1388122618823091701/25000000000000
+AST clean root: 7 outer: 4 outer Fraction**-1 count: 20
+cut_floor_b10_tilt hits: [('arith_w40.py', 1)]
+tampers rejected: 5 [('five_py_inverted_filter_detected', 'REJECTED'), ('diag82_raw_order_rejected', 'REJECTED'), ('nondiag_D_rejected', 'REJECTED'), ('nondiag_subset_expansion_mismatch', 'REJECTED'), ('ast_float_literal_rejected', 'REJECTED')]
+PASS
+=== ALL_PASS ===

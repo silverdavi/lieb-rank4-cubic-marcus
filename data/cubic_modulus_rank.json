@@ -1,0 +1,21 @@
+{
+  "W_enclosure_dec": [
+    "0.03387446",
+    "0.03387446"
+  ],
+  "alt_vcoord_leaves": 4708,
+  "alt_vcoord_max_depth": 19,
+  "alt_vcoord_min_floor_1e12": 2000133914,
+  "complex_b4_r2_per_A": 386981712000,
+  "complex_b4_r2_per_M": 263541600,
+  "complex_b4_r2_per_absM": 312991776,
+  "margin_exp": "1/500",
+  "module": "cubic_linear_rank_modulus",
+  "primary_leaves": 4097,
+  "primary_max_depth": 19,
+  "primary_min_floor_1e12": 2000133913,
+  "rank_slope": "29/50",
+  "spectral_cost_ub_dec": "0.844603265",
+  "tight_min_floor_1e12": 2000133914,
+  "verdict": "PASS"
+}

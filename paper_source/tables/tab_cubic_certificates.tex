@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+  \centering
+  \begin{threeparttable}
+  \caption{Exact zero-float certificate metrics for Theorems~\ref{thm:cubic-linear} and~\ref{thm:modulus-b6} and Proposition~\ref{prop:spectral}.}
+  \label{tab:cubic-certificates}
+  \begin{tabular}{@{}l l r@{}}
+    \toprule
+    Certificate & Metric & Exact value \\
+    \midrule
+    Theorem~\ref{thm:cubic-linear}(a) (\(313b/500\)) & Packet nodes / final gap & 114{,}456 / \(5317/6250000\) \\
+    Theorem~\ref{thm:cubic-linear}(b) (\(29b/50\), \(u\)) & Leaves / floor (\(\times 10^{12}\)) & 4{,}097 / 2{,}000{,}133{,}913 \\
+    Theorem~\ref{thm:cubic-linear}(b) (\(29b/50\), \(1-u\)) & Leaves / floor (\(\times 10^{12}\)) & 4{,}708 / 2{,}000{,}133{,}914 \\
+    Theorem~\ref{thm:cubic-linear}(c) \((b,0,0)\) & \(\kappa\) upper / margin & 0.0008279160 / \(67/6250000\) \\
+    Theorem~\ref{thm:modulus-b6} (\(b \le 6\)) & Full / minimal vertices & 5{,}092 / 5{,}066 \\
+    Theorem~\ref{thm:modulus-b6} (\(b \le 6\)) & Pairs / \(\min 15\times 10^{12}F\) & 12{,}966{,}778 / 32{,}591{,}497{,}289{,}820 \\
+    Theorem~\ref{thm:modulus-b6} (\(b = 7\)) & Band \([\frac{9}{25}, \frac{1}{2}]\) slack & \(28789/1025000\) \\
+    Proposition~\ref{prop:spectral}(a) & Triangle / 5-set (\(\times 10^{-7}\)) & 6{,}213{,}008 / 7{,}852{,}874 \\
+    Proposition~\ref{prop:spectral}(a) & Odd \(\ge 7\) / vertex (\(\times 10^{-7}\)) & 8{,}545{,}425 / 9{,}940{,}730 \\
+    Proposition~\ref{prop:spectral}(b) & Color-layer \(LDL^T\) sizes & 8, 14, 20 (0 neg) \\
+    Proposition~\ref{prop:spectral}(c) & Connected maps (\(n=2..6\)) & 14{,}831 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item Every entry is produced in exact integer and rational arithmetic by \file{verification/replay_all.sh}.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

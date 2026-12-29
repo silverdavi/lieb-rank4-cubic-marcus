@@ -1,0 +1,29 @@
+\section{Related work}
+\label{sec:related}
+
+Classical theory establishes Schur's lower bound \citep{Schur1918}, Lieb's two-block permanent inequality \citep{Lieb1966}, Br\'egman's upper bound \citep{Bregman1973}, Hadamard-type permanent bounds \citep{CarlenLiebLoss2006}, primitive group order bounds \citep{Maroti2002}, and ordinary \(S_n\) immanant dominance through order \(13\) \citep{Pate1998}.
+\citet{Shchesnovich2016} refuted the stronger permanent-on-top conjecture at order \(5\), while \citet{Lavi2026} established permanent-on-top through order \(4\).
+\citet{Wanless2022} surveys the hierarchy and the separation between subgroup dominance, ordinary immanants, and block permanents.
+
+Preprints from November and December 2026 resolve several adjacent questions, and we separate them from the claims of this paper.
+\begin{itemize}
+\item \emph{Ordinary \(S_n\) immanants.}
+\citet{Sra2026}, \citet{Kunisky2026}, and \citet{Huang2026} claim full proofs for ordinary immanants (\(H = S_n\)) in all orders.
+We make no priority claim for ordinary immanants; \cref{thm:rank4} cites \citet{Sra2026} only as an optional input for ordinary \(S_m\) at \(m \ge 14\) (with \citet{Pate1998} covering \(m \le 13\)).
+\item \emph{Finite-order subgroup classifications.}
+\citet{McBee2026S6} and \citet{McBee2026} claim general-subgroup dominance through \(S_6\) and \(S_7\) in Lean~4.
+We make no discovery claim for \(n \le 7\); the exact certificates in \cref{sec:small-order} serve solely to remove \citet{McBee2026} from the base of \cref{thm:rank4}.
+\item \emph{Block-permanent inequalities.}
+\citet{Tubbenhauer2026} proves Marcus's inequality for up to four blocks of any size, five blocks of size at least three, and block size at least \(2\log_2 b\).
+\citet{Petkov2026Six} resolves six blocks of size \(2\), and \citet{PrabhaPattekar2026} covers three and four blocks of size \(2\).
+\citet{Petkov2026Mod} proves a strong modulus inequality for arbitrary block counts assuming diagonal internal blocks.
+By contrast, \cref{thm:cubic-linear,thm:modulus-b6} impose no diagonal or rank-one restriction on the internal \(3 \times 3\) blocks.
+\item \emph{Peng--Wu Zenodo chain.}
+\citet{PengWu2026Master} reduces general-subgroup Lieb to signed block permanents of orders \(2, 3, 4\), \citet{PengWu2026A2A4} treats block sizes \(2\) and \(4\), and \citet{PengWu2026Cubic} carries a December 2026 erratum in its cubic section.
+\citet{PengWu2026Packets} proves signed bounds through \(b \le 7\), rank-three block permanents, and a linear bound requiring \(b \ge 4\,\rank(A)\) at block size \(3\) (corresponding to \(\rank(A) \le b/4\)).
+Even granting that chain, at rank \(4\) it leaves the cubic block window \(b \in \{8, \dots, 15\}\) (\(n \in \{24, \dots, 45\}\)) open.
+\Cref{thm:rank4} closes that entire window with zero dependence on the Peng--Wu preprints, and \cref{thm:cubic-linear} improves the unrestricted-block linear threshold from \(b/4\) to \(\numSignedSlope\,b\) (signed) and \(\numModSlope\,b\) (strong modulus).
+\end{itemize}
+
+\citet{Zhang2026} proves Chollet's conjecture via complex Gaussian entropy inequalities, a method precedent adjacent to \cref{thm:cubic-linear}, though no proof in this paper invokes Chollet's inequality.
+We also exclude normalized Schatten-\(p\) dominance thresholds, which have prior public claims elsewhere.

@@ -1,0 +1,98 @@
+\section{Linear-rank cubic Marcus and wreath character sectors}
+\label{sec:cubic-linear}
+
+Let \(A \in \CC^{3b \times 3b}\) be complex Hermitian positive semidefinite, partitioned into \(3 \times 3\) blocks \(A_{ij}\) with no restriction on internal block geometry.
+Let \(M_A = [\per_3(A_{ij})]\) and \(|M_A| = [|\per_3(A_{ij})|]\).
+Any zero diagonal vector makes both permanents vanish; otherwise rescale diagonally to unit diagonal vectors \(v_1, \dots, v_n \in \CC^r\) (\(n = 3b\), \(r = \rank A\)), put \(V = (v_1, \dots, v_n)\), \(C = V^* V\), \(T = V V^*\), and write \(t_{jk} = |C_{jk}|\), \(q_j = \frac{1}{3} \sum_k t_{jk}^2\), and \(p_j = \frac{1}{3} \sum_k t_{jk}^3\).
+Define the photon polynomial \(F(z) = \prod_{j=1}^n v_j^* z\) so that \(R := \EE_{\gamma_I}|F(Z)|^2 = \per_{3b}(A)\), where \(\gamma_I\) is the standard complex Gaussian law on \(\CC^r\).
+\Cref{fig:cubic-regime} maps all certified regimes in the \((b, \rank A)\) plane against prior unrestricted-block bounds.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_cubic_rank_regime}
+  \caption{\textbf{Certified cubic Marcus regimes in the block-count versus rank plane.}
+  Lines compare Theorem~2(a) (signed, \(\rank A \le 313b/500\)), Theorem~2(b) (strong modulus, \(\rank A \le 29b/50\)), Theorem~2(c) (all subgroups and characters of \(S_3 \wr S_b\), \(\rank A \le 9b/25\)), Theorem~1 (all subgroups, \(\rank A \le 4\)), and Theorem~3 (strong modulus, all ranks for \(b \le 6\)) against the prior unrestricted-block thresholds of \citet{PengWu2026Packets} (\(b \ge 4\rank A\)) and \citet{Tubbenhauer2026} (signed \(b \le 5\)).
+  Source: \texttt{data/metrics.json}.}
+  \label{fig:cubic-regime}
+\end{figure}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cubic-linear}(a) (signed, \(\rank A \le \numSignedSlope\,b\))}{Theorem 2(a) (signed, rank at most 313b/500)}}
+
+To bound \(\per_b(M_A)\) from above in terms of the Gram matrix \(T\), we apply the canonical change of variables \(L = U U^* + (a - 1)I\) with \(a = 3/2\), padding unused coordinates with zeros so that the mean eigenvalue is \(\ell = 3/c\) at slope \(c = \numSignedSlope\).
+For a probability law \(\nu\) on \(\CC^r\), the variational lower bound gives \(\log R \ge \EE_\nu \log|F(Z)|^2 - D(\nu \Vert \gamma_I)\).
+We take a displaced Gaussian trial centered along the smoothed complex gradient \(G(Y) = \nabla_\CC \EE_H \Phi(Y + H)\) with independent \(Y \sim \gamma_{sI}\), \(H \sim \gamma_{\varepsilon I}\), and \(\Phi(g) = \log|F(g)|^2 - \ell \|g\|^2\), coupled with Laguerre generating-function conditioning to retain the second-order variance saving.
+
+The physical-space compensation uses the \(2W_i\)-Lipschitz envelope and splits spectral eigenvalues across \(\lambda > \ell\) versus \(\lambda \le \ell\).
+On the canonical side, the operator bridge \(0 \preceq F \preceq 6B\) handles singular block-Gram matrices \(K\) uniformly without requiring invertibility of \(M_A\).
+The zero-float verifier \file{verification/cubic/verify_linear_rank_signed.py} certifies the curvature bound, exact radial integrals with \(\numSignedTaylorTerms\) Taylor terms, all \(\numSignedPhysPrefixes\) physical prefixes, \(\numSignedPhysCells\) physical intervals, \(\numSignedCanInc\) canonical increments, \(\numSignedSpecCells\) spectral intervals, and all \(\numSignedPacketNodes\) packet nodes with analytic second-derivative enclosures.
+The combined excess per block is \(\numSignedFinalGap\), exceeding the required margin \(1/\numSignedMarginExp\).
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cubic-linear}(b) (strong modulus, \(\rank A \le \numModSlope\,b\))}{Theorem 2(b) (strong modulus, rank at most 29b/50)}}
+
+For the stronger entrywise-modulus inequality, we combine a third-power optical row bound, a one-step Gaussian translation bound retaining all pairwise photon overlaps, and a collective covariance trial.
+
+\paragraph{Optical row bound.}
+By H\"older's inequality over the six permutations of a \(3 \times 3\) block and a second H\"older step over columns,
+\[
+\frac{|M_{il}|}{6} \le \prod_{j \in I_i} \left(\frac{1}{3} \sum_{k \in I_l} t_{jk}^3\right)^{1/3},
+\qquad
+\sum_{l=1}^b \frac{|M_{il}|}{6} \le \left(\prod_{j \in I_i} p_j\right)^{1/3}.
+\]
+Because the entries of \(X = |M|/6\) lie in \([0,1]\), Br\'egman's inequality \citep{Bregman1973} and Bernoulli rounding with the linear cap \((m!)^{1/m} \le (7 + 5m)/12\) yield
+\begin{equation}
+\label{eq:optical-row}
+\frac{1}{b} \log \per_b(|M_A|) \le \frac{1}{n} \sum_{j=1}^n \log \frac{7 + 5p_j}{2}.
+\end{equation}
+The verifier confirms \((m!)^{1/m} \le (7+5m)/12\) directly for \(m \le 15\) and by an all-positive degree-\(4\) binomial induction polynomial for all \(m \ge 10\).
+
+\paragraph{One-step translation bound and all-pairs retention.}
+Set \(c = \numModSlope\), \(\ell = 3/c = 150/29\), \(s = 17/20\), \(\varepsilon = 3/20\), \(B = 11/(50\varepsilon) = 22/15\), \(a = \varepsilon^{-1} + \ell = 1030/87\), and \(D = a + B\ell = 1690/87\).
+By \(50\)-fold orthogonal replication we may assume \(cb\) is an integer.
+Let \(Y \sim \gamma_{sI}\) and \(H \sim \gamma_{\varepsilon I}\) be independent, put \(L = aI + BT\), and displace \(H\) by \(L^{-1}G(Y)\).
+The scalar half-Hessian lower bound \(-B\) per mode follows from \((1 - e^{-x})/x - 2e^{-x} \le 11/50\), verified by bracketing the stationary point of \(\log((1+2x)/(1-11x/50)) - x\) on \([317/100, 318/100]\).
+Gaussian regression separates the linear part \((T - \ell I)Y\) from the residual covariance series \(\sum_{k \ge 1} \frac{s^{2k+1}}{k+1}(C \circ |C|^{\circ 2k})\).
+Writing \(S = \sqrt{D}\,L^{-1/2}\), \(P = V^* S V\), \(E = \Tr((T - \ell I)^2 L^{-1})\), \(w_k = s^{2k+1}/((k+1)D)\), and \(W = \sum_{k=1}^{20} w_k\), the Schur product theorem permits truncating at \(k = 20\) and gives
+\begin{equation}
+\label{eq:one-step-mod}
+\log R \ge b\bigl[(3+c)\log(1+\ell) - 3(1+\gamma)\bigr] + sE + \sum_{j,l} |P_{jl}|^2 \sum_{k=1}^{20} w_k t_{jl}^{2k},
+\end{equation}
+where \(\gamma < 57722/100000\) is certified from \(\gamma < H_{500} - \log 500 - 1/1002\).
+
+Decompose \((S - I)v_j = \delta_j v_j + e_j\) with \(e_j \perp v_j\) and \(\xi_j = \|e_j\|\).
+Convexity of \(f(\lambda) = \sqrt{D/(a+B\lambda)} - 1\) gives \(\sum_j \delta_j \ge -BE\) and \(\sum_j (\delta_j^2 + \xi_j^2) \le BE\).
+For each \(j\), define \(\Pr_j(l) = t_{jl}^2/(3q_j - 1)\) on \(l \neq j\), \(u_j = 1/(3q_j)\), and \(f_0(t) = W^{-1}\sum_{k=1}^{20} w_k t^{2k-2}\), so that \(p_j = (u_j + (1-u_j)\EE_j t)/(3u_j)\).
+The completed-square identity \((1+\delta)^2 - 5\delta + 12(\delta^2 + \xi^2) = 13(\delta - 3/26)^2 + 12\xi^2 + 43/52\) combined with the projection estimate \(|P_{jl}| \ge [(1+\delta_j)t_{jl} - \xi_j\sqrt{1 - t_{jl}^2}]_+\) implies
+\[
+(1+\delta)^2 + R_0[(1+\delta)t - \xi\sqrt{1-t^2}]_+^2
+\ge 5\delta - 12(\delta^2 + \xi^2) + \frac{43}{52} + \frac{(29/26)^2 R_0 t^2}{1 + R_0(13-t^2)/156}
+\]
+for every \(R_0 \ge 0\).
+Averaging with \(R_0 = (3q_j - 1)f_0(t)\) yields a coefficient \((s - 17BW)\) on \(E\).
+Our exact rational check certifies \(W \in [\numModWLo, \numModWHi]\) and \(17BW < \numModSpecCostUb < 17/20 = s\), so the \(E\)-term is nonnegative and can be dropped while retaining the nonlinear gain \(W \sum_j \EE_j J(u_j, t)\) across all photon pairs, where
+\[
+J(u, t) = \frac{43}{52} + \frac{(29/26)^2 (1-u) f_0(t) t^2}{u + (1-u) f_0(t)(13-t^2)/156}.
+\]
+
+\paragraph{Covariance mixture and exact interval certificate.}
+Mix \eqref{eq:one-step-mod} with weight \(2/3\) against the Gaussian covariance trial \(\Sigma = xI + (d/3)T\) (\(d = 27/20\), \(x = 1 + (3-d)/c = 223/58\)) with weight \(1/3\), subtract \eqref{eq:optical-row}, and upper-bound the concave row logarithm by its tangent at \(\EE_j t = 4/5\).
+This yields
+\[
+\frac{1}{b} \log \frac{R}{\per_b(|M_A|)} \ge \frac{1}{n} \sum_{j=1}^n \EE_j \mathcal{B}(u_j, t),
+\]
+where
+\begin{align*}
+K &= \frac{2}{3}(3+c)\log(1+\ell) - 2 - 3\gamma - \frac{d}{3} - \frac{c}{3}(x - 1 - \log x), \\
+A_0(u) &= K + \log\frac{2(3xu + d)}{4 + 22u} + u\log\!\left(1 + \frac{d}{3xu}\right), \\
+\mathcal{B}(u, t) &= A_0(u) - \frac{5(1-u)}{4 + 22u}(t - 4/5) + 2W J(u, t).
+\end{align*}
+On \([0,1]^2\), \(A_0(u)\) increases, \(P_0(u) = 5(1-u)/(4+22u)\) decreases, and \(J(u,t)\) decreases in \(u\) and increases in \(t\).
+Two independent zero-float rational interval subdivisions in \file{verification/cubic/verify_linear_rank_modulus.py} prove \(\mathcal{B}(u,t) \ge 1/\numModMarginExp\): the primary \((u,t)\) recursion closes in \(\numModLeaves\) terminal rectangles (depth \(\numModMaxDepth\), minimum floor \(\numModFloor \times 10^{-12}\)), and an independent \((1-u, t)\) recursion with reversed tie-break closes in \(\numModAltLeaves\) terminal rectangles (depth \(\numModAltMaxDepth\), minimum floor \(\numModAltFloor \times 10^{-12}\)).
+Taking entrywise moduli in the outer permanent also implies the signed inequality in the same range.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cubic-linear}(c) (wreath character sectors)}{Theorem 2(c) (wreath character sectors)}}
+
+For any subgroup \(H \le S_3 \wr S_b\) and any irreducible character \(\chi\), the character-complete wreath bound replaces the permanent of \(M_A\) by the maximum eigenvalue of the compressed block-operator matrix \(X_C\) over the irreducible sector of the base group \(S_3^b\).
+In the base-trivial sector \((b, 0, 0)\) (that is, \(H = S_3 \wr G\) with trivial base character), the spectral Brascamp--Lieb bound \(\lambda_{\max}(X_C) \le e^{\kappa\,\rank(C)} \prod_i \phi(C_{ii})\) satisfies \(\kappa \le \numWreathKappaUb < 21/25000\), certified zero-float in \file{verification/cubic/verify_wreath_and_2core.py}.
+Combining this inequality with the signed excess of Theorem~\ref{thm:cubic-linear}(a) upgrades sector \((b, 0, 0)\) unconditionally to \(\rank(A) \le \numSignedSlope\,b\) with exact remaining margin \(\numWreathSectorMargin\,b\).
+
+For arbitrary \(H \le S_3 \wr S_b\) and arbitrary \(\chi \in \Irr(H)\), including the two-dimensional irreducible base representation \(\rho_2\), exact \(n = 3\) permanent-on-top spectral bounds and the weighted contraction \(p(e) = 2e^2/(1 + 3e^2/4)\) on the full tensor space reduce the inequality to a scalar minimization verified zero-float in \file{verification/cubic/verify_wreath_all_subgroups.py} for \(\rank(A) \le \numWreathAllSlope\,b\), with minimum margin at least \(\numWreathAllMargin\).

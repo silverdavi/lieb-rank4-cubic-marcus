@@ -1,0 +1,85 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Let \(A \in \CC^{n \times n}\) be a complex Hermitian positive semidefinite matrix, let \(H \le S_n\) be a permutation subgroup, and let \(\chi \in \Irr(H)\) be an irreducible complex character of degree \(\chi(1)\).
+Define the normalized generalized matrix function
+\begin{equation}
+\label{eq:gmf-def}
+Q_H^\chi(A) := \frac{1}{\chi(1)} \sum_{g \in H} \chi(g) \prod_{i=1}^n A_{i, g(i)}.
+\end{equation}
+Lieb conjectured \citep{Lieb1966} that \(Q_H^\chi(A) \le \per(A)\) for all \(n\), \(H\), \(\chi\), and \(A \succeq 0\), pairing with Schur's lower bound \(\det(A) \le Q_H^\chi(A)\) \citep{Schur1918}.
+Because the right-hand side does not depend on \(\chi\), convex combinations over irreducible constituents reduce the conjecture for all characters of \(H\) to the irreducible ones.
+For the wreath product \(S_a \wr S_b\) acting on \(b\) blocks of size \(a\) with the trivial character, the inequality becomes Marcus's block-permanent conjecture \citep{Marcus1965},
+\[
+\per_b(M_A) \le \per_{ab}(A), \qquad (M_A)_{ij} := \per_a(A_{ij}).
+\]
+At block size \(a = 3\) (cubic Marcus), we distinguish the signed inequality \(\per_b(M_A) \le \per_{3b}(A)\) from the stronger entrywise-modulus inequality \(\per_b(|M_A|) \le \per_{3b}(A)\), where \((|M_A|)_{ij} = |\per_3(A_{ij})|\).
+
+This paper establishes three main theorems, two rank-lifting corollaries, and a proposition collecting all-rank spectral regimes.
+
+\begin{theorem}[General-subgroup Lieb in complex rank at most four]
+\label{thm:rank4}
+For every integer \(n \ge 1\), every permutation subgroup \(H \le S_n\), every irreducible character \(\chi \in \Irr(H)\), and every complex Hermitian positive semidefinite matrix \(A \in \CC^{n \times n}\) with \(\rank(A) \le 4\),
+\[
+Q_H^\chi(A) \le \per(A).
+\]
+\end{theorem}
+
+\begin{corollary}[Nonnegative diagonal extension]
+\label{cor:diag-extension}
+For every integer \(n \ge 1\), every subgroup \(H \le S_n\), every character \(\chi\) of \(H\), every complex Hermitian positive semidefinite matrix \(B \in \CC^{n \times n}\) with \(\rank(B) \le 4\), and every entrywise nonnegative diagonal matrix \(D = \diag(d_1, \dots, d_n)\) with \(d_i \ge 0\),
+\[
+Q_H^\chi(B + D) \le \per(B + D).
+\]
+\end{corollary}
+
+The sum \(B + D\) can have full rank \(n\).
+The extension fails if \(D\) is replaced by a general non-diagonal block-diagonal positive semidefinite perturbation for arbitrary \(H \le S_n\), but for wreath products a block-diagonal lift is valid in all block sizes.
+
+\begin{corollary}[Private-PSD extension for wreath products]
+\label{cor:private-psd}
+Let \(a, b \ge 1\), let \(B \in \CC^{ab \times ab}\) be complex Hermitian positive semidefinite with \(\rank(B) \le 4\), and let \(Q_1, \dots, Q_b \in \CC^{a \times a}\) be complex Hermitian positive semidefinite matrices of arbitrary rank.
+Partition \(A = B + \diag(Q_1, \dots, Q_b)\) into \(a \times a\) blocks \(A_{ij}\).
+Then
+\[
+\per_b\bigl(\per_a(A_{ij})\bigr) \le \per_{ab}(A).
+\]
+\end{corollary}
+
+\begin{theorem}[Linear-rank cubic Marcus and wreath character sectors]
+\label{thm:cubic-linear}
+Let \(b \ge 1\), and let \(A \in \CC^{3b \times 3b}\) be complex Hermitian positive semidefinite, partitioned into \(3 \times 3\) blocks \(A_{ij}\) with no restriction on the internal block geometry.
+Let \(M_A = [\per_3(A_{ij})]\).
+\begin{enumerate}
+\item[(a)] If \(\rank(A) \le \numSignedSlope\,b\), then \(\per_{3b}(A) \ge \exp(b/\numSignedMarginExp)\per_b(M_A)\).
+\item[(b)] If \(\rank(A) \le \numModSlope\,b\), then \(\per_{3b}(A) \ge \exp(b/\numModMarginExp)\per_b(|M_A|)\).
+\item[(c)] For \(H = S_3 \wr G\) with \(G \le S_b\) and base-trivial character (sector \((b,0,0)\)), \(Q_H^\chi(A) \le \per_{3b}(A)\) whenever \(\rank(A) \le \numSignedSlope\,b\).
+For every subgroup \(H \le S_3 \wr S_b\) and every irreducible character \(\chi \in \Irr(H)\), \(Q_H^\chi(A) \le \per_{3b}(A)\) whenever \(\rank(A) \le \numWreathAllSlope\,b\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Strong modulus cubic Marcus through six blocks]
+\label{thm:modulus-b6}
+For every integer \(b \le 6\) and every complex Hermitian positive semidefinite matrix \(A \in \CC^{3b \times 3b}\) of arbitrary rank with unrestricted \(3 \times 3\) internal blocks,
+\[
+\per_b(|M_A|) \le \per_{3b}(A).
+\]
+For \(b = 7\), the signed inequality \(\per_7(M_A) \le \per_{21}(A)\) is satisfied whenever \(\max_{i \neq j} |(M_A)_{ij}| \le \numBSevenMaxM\) or \(\numBSevenBandLo \le |(M_A)_{ij}| \le \numBSevenBandHi\) for all \(i \neq j\) (normalized to unit block permanents).
+\end{theorem}
+
+\begin{proposition}[All-rank spectral regimes]
+\label{prop:spectral}
+Let \(A\) be a complex Hermitian positive semidefinite matrix of order \(3b\) (for parts (a) and (b)) or order \(n\) with normalized correlation matrix \(R_{ij} = A_{ij}/\sqrt{A_{ii} A_{jj}}\) and \(\delta(R) = \max_i \sum_{j \neq i} |R_{ij}|\) (for part (c)).
+\begin{enumerate}
+\item[(a)] Let \(\Pi_i\) be the orthogonal projection onto the symmetric cube span of block \(i\).
+If \(\sum_{i=1}^b \Pi_i \preceq \numSpecBlockCap\,I\), then \(\per_b(|M_A|) \le \per_{3b}(A)\).
+\item[(b)] If the normalized block-overlap graph satisfies \(\rho(S[K]) \le 1\) on every \(2\)-core component \(K\), then \(\per_b(|M_A|) \le \per_{3b}(A)\).
+\item[(c)] If \(\delta(R) \le \numSpecOpDelta\), then \(Q_H^\chi(A) \le \per(A)\) for every \(H \le S_n\) and every \(\chi \in \Irr(H)\), and permanent-on-top is satisfied on that set.
+\end{enumerate}
+\end{proposition}
+
+\Cref{tab:summary} summarizes the main bounds, exact verification sizes, and verification scope.
+All claims keep Lieb's general-subgroup statement, ordinary \(S_n\) immanants, signed cubic Marcus, and strong modulus cubic Marcus strictly separated.
+No argument in this paper depends on Chollet's inequality, permanent-on-top beyond order \(4\) \citep{Shchesnovich2016}, or any external preprint chain claiming unrestricted cubic Marcus.
+
+\input{tables/tab_summary}

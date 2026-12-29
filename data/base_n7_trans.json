@@ -1,0 +1,16 @@
+{
+  "all_10_controls_verified": true,
+  "all_15_s7_shapes_verified": true,
+  "all_24_affine_chars_verified": true,
+  "all_9_a7_chars_verified": true,
+  "det_M": -906744,
+  "eq2_all_5040_verified": true,
+  "fano_38_rank": 38,
+  "fano_all_5039_verified": true,
+  "fano_lcd": "579320084008410489111024",
+  "fano_min_z": "228380996093654485/8046112277894590126542",
+  "fano_sum_z": "45560068481650708457071/32184449111578360506168",
+  "gl32_5_nonlinear_verified": true,
+  "total_irreps_verified": 54,
+  "transitive_groups_verified": 7
+}

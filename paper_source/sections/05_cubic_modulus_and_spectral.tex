@@ -1,0 +1,56 @@
+\section{Strong modulus cubic Marcus through six blocks and spectral regimes}
+\label{sec:cubic-modulus}
+
+This section proves \cref{thm:modulus-b6} (unrestricted rank, unrestricted internal \(3 \times 3\) blocks) and \cref{prop:spectral} (all-rank spectral sufficient conditions).
+Exact verification counts and margins appear in \cref{fig:cubic-certs} and \cref{tab:cubic-certificates}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_cubic_certificates}
+  \caption{\textbf{Exact zero-float certificate margins for Theorems~2 and~3 and Proposition~4.}
+  \textbf{a}, Excess margin above the required threshold for Theorem~2(a) (signed \(313b/500\)), Theorem~2(b) (strong modulus \(29b/50\), primary and alternate coordinate replays), and Theorem~2(c) (wreath base-trivial sector \((b,0,0)\)).
+  \textbf{b}, Certified rational margins and thresholds for Theorem~3 (\(b = 7\) band slack) and Proposition~4 (symmetric-cube projection cap, 2-core spectral radius, and operator-norm radius).
+  Source: \texttt{data/metrics.json} generated from \texttt{verification/replay\_all.sh}.}
+  \label{fig:cubic-certs}
+\end{figure}
+
+\input{tables/tab_cubic_certificates}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:modulus-b6}}{Theorem 3}}
+
+Normalize the \(3 \times 3\) blocks \(A_{ij}\) so that \(\per_3(A_{ii}) = 1\), and write \(m_{ij} = |(M_A)_{ij}|\) for the off-diagonal modulus entries.
+The proof replaces the pointwise two-block comparison (which fails once a factor-of-two linear error is corrected) with an exact four-cycle sum-of-squares variance identity, a two-sided small-overlap estimate, and a convex-hull and ray vertex cover over all triples.
+
+First, for any shared edge across four-block pairs, the variance inequality follows from the exact \(45\)-cycle identity
+\[
+10\bigl(2\EE[v + v'] - \EE[(a - a')^2]\bigr) = \frac{1}{9} \sum_{45\,C_4} (h_1 - h_2 + h_3 - h_4)^2 \ge 0.
+\]
+Second, in the small-overlap regime we retain the two-sided difference \(|z - xy| \le \sqrt{\delta_z/3} + \sqrt{\delta_x\delta_y}/6 + z\delta_x/(2x^2)\), so that the Euclidean triangle inequality covers all rational subcases without omission.
+Third, odd-cycle dominance follows from the exact algebraic identity
+\[
+121(a^2 + b^2 + c^2)^3 - 27\bigl(5abc + 2(a^3 + b^3 + c^3)\bigr)^2 \ge 0
+\]
+under \(a = c + u + v\), \(b = c + u\), whose expansion consists of \(25\) strictly positive monomials with minimum coefficient \(13\).
+
+Using a common interpolation parameter \(\theta \in [0, 1]\) across cell corners reduces the continuous \(b \le 6\) strong modulus inequality to pairwise checks on a finite vertex set.
+In \file{verification/cubic/verify_modulus_b6.py}, we replay both the full superset of \(\numBSixVertsFull\) vertices (\(\numBSixPairsFull\) pairs) and the minimal cover of \(\numBSixVertsMin\) vertices; both certify exact scaled minimum \(\numBSixMinF > 0\), establishing \(\per_b(|M_A|) \le \per_{3b}(A)\) for all \(b \le 6\) with arbitrary rank and arbitrary complex \(3 \times 3\) internal blocks.
+
+For \(b = 7\), the signed inequality \(\per_7(M_A) \le \per_{21}(A)\) uses the next-order residual expansion across all \(5{,}040\) permutations of \(S_7\).
+The verifier checks positivity of \(Z\) at all \(6\) corner configurations (justifying \(ZR - Lp\tau \ge m(Z - mL)pt\) when \(Z - mL < 0\)), all \(12\) thirty-two-subinterval Bernstein floors, and exact slack \(\numBSevenSlack > 0\) on the band \(\numBSevenBandLo \le |(M_A)_{ij}| \le \numBSevenBandHi\), closing both \(\max_{i \neq j} |(M_A)_{ij}| \le \numBSevenMaxM\) and the stated band.
+
+\subsection{Proof of \texorpdfstring{Proposition~\ref{prop:spectral}}{Proposition 4}}
+
+\paragraph{Part (a) symmetric-cube projection bound.}
+Let \(\Pi_i\) be the orthogonal projection onto the symmetric cube span of block \(i\).
+Under \(\sum_{i=1}^b \Pi_i \preceq \numSpecBlockCap\,I\), signed closed-walk resummation and fractional matching constraints reduce the modulus cubic Marcus inequality to outward-rounded rational interval checks on \((\lambda_3, \lambda_5, \lambda_7)\) weights.
+In \file{verification/cubic/verify_spectral_regimes.py}, replaying \(\numSpecIntervalsA\) plus \(\numSpecIntervalsB\) outward-rounded intervals certifies all eight constraint maxima strictly below \(1\), establishing \(\per_b(|M_A|) \le \per_{3b}(A)\) for all \(b \ge 1\) and all ranks.
+
+\paragraph{Part (b) \texorpdfstring{\(2\)-core}{2-core} spectral radius bound.}
+Partition the block-overlap graph by peeling degree-\(1\) vertices and isolating the \(2\)-core \(K\).
+Adaptive deletion handles tree components without loss, while on \(K\) the condition \(\rho(S[K]) \le 1\) (and even \(\rho(S[K]) \le 3^{1/6}\) under exact Wick nonnegativity) controls cyclic overlaps.
+Exact rational \(LDL^T\) factorizations of the three color-layer matrices (sizes \(\numTwoCoreColorSizes\)) verify positive semidefiniteness with zero negative pivots in \file{verification/cubic/verify_wreath_and_2core.py}, establishing \(\per_b(|M_A|) \le \per_{3b}(A)\).
+
+\paragraph{Part (c) row-sum subgroup dominance.}
+Let \(A\) have positive diagonal entries, correlation matrix \(R_{ij} = A_{ij}/\sqrt{A_{ii}A_{jj}}\), and \(\delta(R) = \max_i \sum_{j \neq i} |R_{ij}|\).
+By a marked-tree bijection verified exhaustively over all \(\numSpecTreesCount\) connected loopless maps through order \(6\), the tree kernel \([1/(2 + d_T)]\) is positive definite and yields \(Q_H^\chi(A) \le \per(A)\) whenever \(\delta(R) \le \numSpecOpDelta\) for every \(H \le S_n\) and every irreducible character \(\chi \in \Irr(H)\), including permanent-on-top on that set.
+A companion rational certificate confirms the universal permanent-on-top ceiling in \(\delta(R)\) lies at most \(1\).

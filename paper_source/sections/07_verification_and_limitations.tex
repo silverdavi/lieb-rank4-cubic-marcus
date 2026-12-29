@@ -1,0 +1,30 @@
+\section{Verification boundary, negative controls, and limitations}
+\label{sec:verification}
+
+All quantitative certificates run under Python~3.11 standard-library integer and \file{fractions.Fraction} arithmetic via \file{sh verification/replay_all.sh}, with single-thread flags and zero third-party packages.
+The AST auditor \file{verification/ast_audit.py} scans all \(\numAstFiles\) Python files under \file{verification/}: it verifies zero floating-point literals, zero complex literals, zero \file{ast.Div} nodes, zero floating-point math imports (permitting only exact integer helpers inside \file{verification/rank4/} and \file{Fraction**-1}, \file{Fraction**-2} inside \file{verification/rank4/outer/}), and rejects all \(\numAstTampers\) synthetic AST tamper controls.
+The rank-four suite also rejects \(\numRankFourTampers\) mathematical and filter tamper checks.
+
+We separate the verification boundary into three distinct layers:
+\begin{enumerate}
+\item \emph{Directly replayed zero-float certificates.}
+Every number in \cref{tab:summary,tab:rank4-certificates,tab:cubic-certificates,tab:small-orders} flows from \file{verification/replay_all.sh} through \file{data/metrics.json} into \file{paper_source/numbers.tex} and the generated \file{booktabs} tables.
+This covers the Theorem~1 finite-window suite (including the \(\numOuterBoxes\)-box outer-modulus cover, all \(\numTermTotal\) terminal intransitive configurations, \(\mathrm{DIAG}(8,2)\), \(\mathrm{PRIM}(5\text{--}12,2)\), and exact \(\QQ(i,\omega)\) witnesses for Corollaries~1 and~2), the Theorem~2(a) \(\numSignedPacketNodes\)-node certificate, both independent coordinate replays of Theorem~2(b) (\(\numModLeaves\) and \(\numModAltLeaves\) terminal rectangles), the Theorem~2(c) wreath certificates, the Theorem~3 \(\numBSixVertsFull\)-vertex and \(\numBSixVertsMin\)-vertex \(b \le 6\) covers and \(b = 7\) Bernstein checks, the Proposition~4 interval and \(LDL^T\) certificates, and the self-contained \(n \le 5\), \(n \le 6\), and transitive \(S_7\) base certificates.
+\item \emph{Analytic proofs in the manuscript.}
+Minimal-counterexample reductions, operator removal and quotient lemmas, the Gaussian regression and optical-row derivations in \cref{sec:cubic-linear}, the convex-hull and ray domination argument in \cref{sec:cubic-modulus}, the intransitive \(S_7\) removal lemma in \cref{sec:small-order}, and the seam connecting the \(n = 8, 9\) all-rank base layer and \(n \ge \numTailMin\) tail dynamic program in \cref{sec:rank4} are proved analytically and are not formalized in a proof assistant.
+\item \emph{External theorems cited.}
+The proof cites classical results \citep{Lieb1966,Schur1918,Marcus1965,Bregman1973,Pate1998,Maroti2002,CarlenLiebLoss2006,Shchesnovich2016}, permanent-on-top through order \(4\) \citep{Lavi2026}, and optionally \citet{Sra2026} for ordinary \(S_m\) immanants at \(m \ge 14\).
+Zero steps depend on Chollet's inequality \citep{Zhang2026}, permanent-on-top beyond order \(4\), \citet{McBee2026} for \(n \le 7\), \citet{Petkov2026Mod}, \citet{Tubbenhauer2026}, or any Peng--Wu preprint \citep{PengWu2026Master,PengWu2026Cubic,PengWu2026Packets,PengWu2026A2A4}.
+\end{enumerate}
+
+\paragraph{Negative controls.}
+To prevent accidental over-claiming across related statements, the verification suite checks three exact counterexamples on every run:
+(i) \(3I_3 - J_3\) has \(\per(A) = 12 < 16 = \per(|A|)\), ruling out unrestricted absolute subgroup dominance;
+(ii) the square-orbit order-\(5\) witness has permanent \(504\) and compound eigenvalue \(512\), ruling out permanent-on-top at order \(5\);
+(iii) the nonsplit cubic witness \(C_4\) has a strictly negative gap, separating split cubic packets (which arise from PSD matrices) from arbitrary nonsplit symmetric cubes.
+For Theorem~2(b), the suite also checks an exact complex \(b = 4\), \(\rank(A) = 2\) witness with \(\per(M) = \numModCtrlPerM\), \(\per(|M|) = \numModCtrlPerAbsM\), and \(\per(A) = \numModCtrlPerA\).
+
+\paragraph{Limitations.}
+Unrestricted signed cubic Marcus for \(b \ge 7\) (above rank \(\numSignedSlope\,b\)), unrestricted strong modulus cubic Marcus for \(b \ge 7\) (above rank \(\numModSlope\,b\)), and unrestricted general-subgroup Lieb for \(\rank(A) \ge 5\) remain open.
+Corollary~1 applies strictly to entrywise nonnegative diagonal matrices \(D\), not to arbitrary block-diagonal perturbations.
+In Theorem~1, the all-rank base at orders \(n = 8, 9\) and the tail dynamic program for \(n \ge \numTailMin\) are summarized in \cref{sec:rank4} and not re-executed inside the Python suite.

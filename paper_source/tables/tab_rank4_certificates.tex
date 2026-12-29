@@ -1,0 +1,28 @@
+\begin{table}[tbp]
+  \centering
+  \begin{threeparttable}
+  \caption{Certified zero-float bounds for Theorem~\ref{thm:rank4} and Corollaries~\ref{cor:diag-extension} and~\ref{cor:private-psd}.}
+  \label{tab:rank4-certificates}
+  \begin{tabular}{@{}l r r@{}}
+    \toprule
+    Family or witness & Cover / subsets & Bound or ratio \\
+    \midrule
+    \(S(2,6)\), \(d \le 1\) & 2{,}048 grid & 812{,}705 ppm \\
+    \(S(2,7)\), \(d \le 4\) & \(\FF_2\) submodules & 921{,}229 ppm \\
+    7-pair exterior & affine bound & 362{,}462 ppm \\
+    \(S(3,4)\) nonzero sector & reversal expansion & 851{,}495 ppm \\
+    \(S(3,5)\), \(|E| \le 2\) & \(R(15) \ge 1{,}216\) & 954{,}266 ppm \\
+    Outer-modulus 5 triples & 310{,}369 boxes & depth 34 \\
+    \(\mathrm{DIAG}(8,2)\) CS / BM & 820 boxes (BM) & 370{,}449 / 269{,}500 ppm \\
+    \(\mathrm{PRIM}(5\text{--}12,2)\) worst & \(m = 6\) raw order & 986{,}937 ppm \\
+    Cor.~1: \(D_4\) (\(n=6\), \(\rho_2\)) & 64 subsets & 0.2278 \\
+    Cor.~1: \(S_5\) (\(n=5\), \((3,2)\)) & 32 subsets & 0.3650 \\
+    Cor.~1: \(S_3 \times_{C_2} D_4\) (\(n=7\)) & 128 subsets & 0.1928 \\
+    Cor.~2: \(S_3 \wr S_3\) (rank \(4 \to 9\)) & all 8 block subsets & 0.4189 / 0.4189 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item Ratios in ppm are measured against the validity limit \(1{,}000{,}000\) ppm; corollary entries show normalized ratios to \(\per(A)\) over exact \(\QQ(i,\omega)\).
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

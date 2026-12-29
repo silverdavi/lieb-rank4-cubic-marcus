@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+  \centering
+  \begin{threeparttable}
+  \caption{Self-contained small-order subgroup coverage through degree seven.}
+  \label{tab:small-orders}
+  \begin{tabular}{@{}l r r r l@{}}
+    \toprule
+    Scope & Subgroups & Classes & Irrep pairs & Method \\
+    \midrule
+    All \(H \le S_5\) & 156 & 19 & 78 & Exact cyclotomic / quadratic certs \\
+    All \(H \le S_6\) & 1{,}455 & 56 & 317 & Exact \(\QQ(\zeta_{60})\) certs \\
+    Transitive \(H \le S_7\) & 512 & 7 & 54 & Exact tables + 38-col Fano cert \\
+    Intransitive \(H \le S_7\) & 10{,}788 & 89 & 625 & Removal lemma + \(n \le 6\) base \\
+    \midrule
+    Total \(S_7\) & 11{,}300 & 96 & 679 & Self-contained (no external \(S_7\)) \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item Prior public Lean~4 claims for \(S_6\) and \(S_7\) appear in \citet{McBee2026S6,McBee2026}; these certificates serve solely to keep the Theorem~\ref{thm:rank4} base self-contained.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

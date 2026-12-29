@@ -1,0 +1,4 @@
+# Core verification/ requires Python 3.11+ standard library only (zero third-party packages).
+# Optional packages for regenerating figures/:
+matplotlib>=3.8
+numpy>=1.26

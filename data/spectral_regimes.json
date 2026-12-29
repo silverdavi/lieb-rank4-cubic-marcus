@@ -1,0 +1,34 @@
+{
+  "op_norm_lieb_half": {
+    "S3_convolution_and_kernel_PSD": true,
+    "connected_maps_checked_n2_to_6": 14831,
+    "counts_by_n": {
+      "2": 1,
+      "3": 8,
+      "4": 78,
+      "5": 944,
+      "6": 13800
+    },
+    "sec4_obstruction_gt_2706": true,
+    "sec5_delta_ub": "20167/20000",
+    "sec5_ratio_ub_lt_1_70": true,
+    "verdict": "PASS"
+  },
+  "spectral_43_15": {
+    "B_bounds_upward_1e7": {
+      "B_14_25": 1947600,
+      "B_14_25_div_x": 1438925,
+      "B_14_25_minus_051x": 929490,
+      "B_2_5": 2792130
+    },
+    "five_cycle_P": "26235878475007605257/1953125000000000000",
+    "five_cycle_Z": "501823842951407/500000000000000",
+    "polytope_bounds_upward_1e7": {
+      "five_set": 7852874,
+      "odd_ge7": 8545425,
+      "triangle": 6213008,
+      "vertex": 9940730
+    },
+    "verdict": "PASS"
+  }
+}

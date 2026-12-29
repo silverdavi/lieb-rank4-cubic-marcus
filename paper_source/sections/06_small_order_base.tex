@@ -1,0 +1,27 @@
+\section{Self-contained base through degree seven}
+\label{sec:small-order}
+
+To remove \citet{McBee2026} from the base of \cref{thm:rank4}, we include zero-float standard-library certificates for all subgroups and irreducible characters through degree \(6\) and all transitive subgroups of \(S_7\), paired with an elementary removal lemma for all intransitive subgroups of \(S_7\).
+We do not present these finite-order statements as new discoveries, because \citet{McBee2026S6} and \citet{McBee2026} already claim them in Lean~4.
+Their role here is to make the \(n \le 7\) portion of the rank-four base independently replayable without an external \(S_7\) oracle.
+
+\input{tables/tab_small_orders}
+
+\Cref{tab:small-orders} summarizes the certified counts.
+At order \(5\), \file{verification/small_orders/verify_n5.py} enumerates all \(\numNFiveSubgroups\) embedded subgroups in \(\numNFiveClasses\) conjugacy classes and certifies all \(\numNFivePairs\) irreducible character tables in exact cyclotomic and quadratic fields alongside the inequality \(\per(A) \ge 1 + (31/90)X + (4/3)B\) on all \(120\) permutations, the affine \(F_{20}\) bound, and the symbolic \(A_4\) verification over \(\QQ[\sqrt{3}, i]\).
+At order \(6\), \file{verification/small_orders/verify_n6.py} enumerates all \(\numNSixSubgroups\) embedded subgroups in \(\numNSixClasses\) conjugacy classes, certifies all \(\numNSixPairs\) irreducible character tables in exact \(\QQ(\zeta_{60})\), verifies \(\per(A) \ge 1 + (43/213)X + B\) on all \(720\) permutations, and checks the \(S_6\), \(A_6\), \(\mathrm{PGL}(2,5)\), \(\PSL(2,5)\), \(S_3 \wr S_2\), and \(S_2 \wr S_3\) certificates.
+At order \(7\), \file{verification/small_orders/verify_n7_transitive.py} certifies all \(\numNSevenTransClasses\) transitive conjugacy classes and all \(\numNSevenTransPairs\) irreducible pairs (including the \(\numNSevenFanoCols\)-column rational certificate for the trivial character of \(\GL(3,2)\) on all \(5{,}039\) nonidentity permutations) and \(\per(A) \ge 1 + X/6 + 2B/3\).
+
+For the remaining \(\numNSevenIntransClasses\) intransitive classes (\(\numNSevenIntransPairs\) pairs, completing all \(\numNSevenTotalClasses\) classes and \(\numNSevenTotalPairs\) pairs of \(S_7\)), every intransitive action on \(7\) points has an orbit \(Y\) of size at most \(3\), because two orbits of size at least \(4\) require \(8\) points.
+Let \(X = [7] \setminus Y\) be its complement, let \(K = \ker(H \to S_Y)\), and let \(U, V, R\) be the pullback Gram matrices of \(\Pi_X, \Pi_Y, \chi\) along \(H\).
+Complex Hermitian permanent-on-top on \(|Y| \le 3\) gives \(\per(A[Y]) E - V \succeq 0\), where \(E\) is the pullback of the identity on \(S_Y\).
+By the Schur product theorem, taking the Hadamard product with the positive semidefinite matrices \(U\) and \(R\) and evaluating on the all-ones vector gives
+\[
+\frac{1}{\chi(1)} \sum_{k \in H} \chi(k) m_X(k) m_Y(k)
+\le \per(A[Y]) \frac{1}{\chi(1)} \sum_{k \in K} \chi(k) m_X(k)
+= \per(A[Y]) Q_K^{\chi|_K}(A[X]).
+\]
+Decomposing \(\chi|_K\) into irreducible constituents produces a convex combination of irreducible values on \(|X| \in \{4, 5, 6\}\).
+Padding any order-\(4\) or order-\(5\) complement with \(I\) embeds it into order \(6\) without changing \(Q_K^\theta\) or \(\per\), so the certified \(n = 6\) base bounds every term by \(\per(A[X])\).
+Lieb's two-block inequality \citep{Lieb1966} then yields \(\per(A[X])\per(A[Y]) \le \per(A)\).
+This argument requires no abelianness, split extension, trivial multiplier, or multiplicity-free restriction, and appeals only to order-\(3\) permanent-on-top.

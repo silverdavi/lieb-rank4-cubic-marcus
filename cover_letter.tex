@@ -1,0 +1,71 @@
+% One-page persuasion cover letter embedding figures/fig3_cubic_rank_regime.pdf.
+% Compile: latexmk -pdf cover_letter.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{XCharter}
+\usepackage[top=0.8in,bottom=0.7in,left=1in,right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{241E18}
+\definecolor{rule}{HTML}{B9AC97}
+\color{ink}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\linespread{1.04}
+
+\begin{document}
+
+% ---- letterhead ----
+{\raggedright
+ {\large\textbf{David H. Silver}}\\[1pt]
+ {\small Remiza \,\textperiodcentered\, Poughkeepsie, NY, USA}\\[1pt]
+ {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}\par}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{6pt}
+
+{\raggedleft December 29, 2026\par}
+
+\smallskip
+Dear Editors,
+
+I submit for consideration the article \textbf{``Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents.''}
+
+Lieb's 1966 conjecture asks whether the permanent of every complex Hermitian positive semidefinite matrix dominates every normalized generalized matrix function \(Q_H^\chi(A)\) over every subgroup \(H \le S_n\) and every irreducible character \(\chi\).
+Marcus's 1965 cubic block-permanent conjecture asks the same for \(S_3 \wr S_b\) with the trivial character, and its stronger modulus version replaces each block permanent by its absolute value.
+
+\begin{wrapfigure}{r}{0.46\textwidth}
+  \vspace{-0.5em}
+  \centering
+  \includegraphics[width=0.46\textwidth]{figures/fig3_cubic_rank_regime.pdf}
+  \vspace{-1.2em}
+  \footnotesize\itshape
+  \par Certified cubic Marcus regimes in the block-count versus rank plane, comparing Theorems~1, 2, and~3 against prior unrestricted-block bounds.
+  \vspace{-0.8em}
+\end{wrapfigure}
+
+This manuscript proves three theorems with zero dependence on Chollet's inequality or external cubic-Marcus preprints.
+\textbf{First}, Lieb's conjecture is proved for every dimension \(n \ge 1\), every \(H \le S_n\), every \(\chi \in \operatorname{Irr}(H)\), and every complex positive semidefinite matrix of rank at most \(4\), together with arbitrary-rank diagonal and wreath private-PSD extensions.
+\textbf{Second}, for \(3b \times 3b\) positive semidefinite matrices with unrestricted internal \(3 \times 3\) blocks, the signed cubic Marcus inequality passes with margin \(\exp(b/1250)\) whenever \(\operatorname{rank}(A) \le (313/500)b\), the strong modulus inequality passes with margin \(\exp(b/500)\) whenever \(\operatorname{rank}(A) \le (29/50)b\), and all subgroups and characters of \(S_3 \wr S_b\) pass whenever \(\operatorname{rank}(A) \le (9/25)b\).
+\textbf{Third}, strong modulus cubic Marcus is proved unconditionally for all \(b \le 6\) with unrestricted internal blocks, alongside all-rank spectral regimes.
+
+All finite certificates are verified by a self-contained zero-float Python standard-library suite (AST-audited, single-threaded) and paired with a transparent three-layer verification boundary that separates replayed certificates, analytic proofs, and cited classical theorems.
+Self-contained exact certificates through \(S_6\) and transitive \(S_7\) remove external \(S_7\) reliance from the rank-four base.
+This combination of infinite-family low-rank subgroup dominance, linear-rank modulus bounds, and reproducible exact arithmetic suits readers in matrix analysis, algebraic combinatorics, and mathematical quantum information.
+
+The manuscript is original, is not under consideration elsewhere, and has no related manuscript under review.
+I am its sole author and declare no competing interests.
+
+\vspace{0.1em}
+Sincerely,
+
+\vspace{0.5em}
+{\textbf{David H. Silver}}\\[1pt]
+{\small Remiza, Poughkeepsie, NY, USA \,\textperiodcentered\, \texttt{david@remiza.ai}}
+
+\end{document}

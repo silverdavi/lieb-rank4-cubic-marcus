@@ -1,0 +1,123 @@
+{
+  "a4_symbolic_verified": true,
+  "all_78_characters_ortho_verified": true,
+  "conjugacy_classes": 19,
+  "embedded_subgroups": 156,
+  "exact_controls": [
+    {
+      "B": "61/27",
+      "P": "56/9",
+      "X": "34/9",
+      "name": "W2_20_POT5",
+      "pot_eig": 512,
+      "pot_per": 504,
+      "slack6": "154/27"
+    },
+    {
+      "B": "0",
+      "P": "3/2",
+      "X": "3/4",
+      "name": "Trine_oplus_I2",
+      "slack6": "3/2"
+    },
+    {
+      "B": "3/4",
+      "P": "3",
+      "X": "7/4",
+      "name": "Trine_oplus_J2",
+      "slack6": "5/2"
+    },
+    {
+      "B": "3",
+      "P": "12",
+      "X": "4",
+      "name": "J2_oplus_J3",
+      "slack6": "34"
+    },
+    {
+      "B": "5/16",
+      "P": "101/40",
+      "X": "5/4",
+      "name": "Frustrated_5cycle",
+      "slack6": "83/20",
+      "w510_table_typo_note": "W5_10 \u00a710.2 printed 43/20; exact value is 83/20 (harmless table typo)"
+    },
+    {
+      "B": "15/256",
+      "P": "185/128",
+      "X": "5/8",
+      "name": "Simplex_5I_minus_J",
+      "slack6": "61/64"
+    }
+  ],
+  "g5_optional_identities_verified": true,
+  "orbit_breakdown": {
+    "fixed_point": 37,
+    "orbit_3_2": 15,
+    "transitive": 26
+  },
+  "spectral_table": [
+    {
+      "E": "125",
+      "H": "214",
+      "H_minus_X15": "640/3",
+      "J": "15",
+      "W": "15",
+      "X": "10",
+      "Y": "20",
+      "Z": "4",
+      "e4_minus_e5": "0",
+      "r": 1
+    },
+    {
+      "E": "0",
+      "H": "3/2",
+      "H_minus_X15": "5/4",
+      "J": "35/4",
+      "W": "-15/4",
+      "X": "15/4",
+      "Y": "5/4",
+      "Z": "-9/4",
+      "e4_minus_e5": "0",
+      "r": 2
+    },
+    {
+      "E": "0",
+      "H": "1/9",
+      "H_minus_X15": "0",
+      "J": "55/27",
+      "W": "-20/27",
+      "X": "5/3",
+      "Y": "-10/27",
+      "Z": "8/27",
+      "e4_minus_e5": "0",
+      "r": 3
+    },
+    {
+      "E": "125/256",
+      "H": "59/256",
+      "H_minus_X15": "145/768",
+      "J": "65/256",
+      "W": "15/256",
+      "X": "5/8",
+      "Y": "-5/16",
+      "Z": "-1/256",
+      "e4_minus_e5": "625/256",
+      "r": 4
+    },
+    {
+      "E": "0",
+      "H": "0",
+      "H_minus_X15": "0",
+      "J": "0",
+      "W": "0",
+      "X": "0",
+      "Y": "0",
+      "Z": "0",
+      "e4_minus_e5": "4",
+      "r": 5
+    }
+  ],
+  "total_pairs": 78,
+  "verdict": "UNCONDITIONAL_PASS"
+}

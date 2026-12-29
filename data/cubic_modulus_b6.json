@@ -1,0 +1,34 @@
+{
+  "controls": {
+    "AD_3I3_minus_J3": [
+      12,
+      16
+    ],
+    "C4_gap": -193144804114529228688,
+    "NS3B_gap": -50680509235200,
+    "W46B_A02_gap": "-1050090028985540173413340357342323/43556142965880123323311949751266331066368",
+    "trine": [
+      "465/64",
+      "267/256",
+      "269/256"
+    ],
+    "verdict": "PASS"
+  },
+  "modulus_b6_and_b7": {
+    "S6_S7_counts": [
+      720,
+      5040
+    ],
+    "b6_min_15e12_F": 32591497289820,
+    "b6_pairs_checked": 12966778,
+    "b6_vertices_full_vs_min": [
+      5092,
+      5066
+    ],
+    "b7_12_Bernstein_exact_match": true,
+    "b7_all_6_corners_Z_gt_0": true,
+    "eq21_slack": "28789/1025000",
+    "odd_cycle_25_pos_monomials": true,
+    "verdict": "UNCONDITIONAL_PASS"
+  }
+}

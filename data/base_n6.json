@@ -1,0 +1,10 @@
+{
+  "PGL25_2_certs_and_8_W_direct_exact": true,
+  "S6_7_certs_exact": true,
+  "W6_C02_witness_eq6_slack": "170734870883952083/95642399742120",
+  "classes": 56,
+  "eq6_720_exact": true,
+  "irreps_Qzeta60_certified": 317,
+  "subgroups": 1455,
+  "verdict": "UNCONDITIONAL_PASS"
+}

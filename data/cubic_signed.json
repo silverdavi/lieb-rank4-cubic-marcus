@@ -1,0 +1,11 @@
+{
+  "can_checksum": 8166208070699,
+  "can_increments": 2944,
+  "final_gap": "5317/6250000",
+  "packet_nodes": 114456,
+  "phys_cells": 432,
+  "phys_checksum": 62831838063629,
+  "phys_prefixes": 2848,
+  "spec_cells": 2020,
+  "verdict": "UNCONDITIONAL_PASS"
+}

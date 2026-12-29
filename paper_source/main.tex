@@ -1,0 +1,67 @@
+% Thin driver: class, packages, and one \input per section.
+% Build: latexmk -pdf main.tex (named) or latexmk -pdf main_anon.tex (double-blind).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{XCharter}
+\usepackage[charter,vvarbb]{newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\ifdefined\anon
+  \usepackage[hypertexnames=false,colorlinks=true,allcolors=black,pdfauthor={},pdftitle={Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents},pdfcreator={},pdfproducer={}]{hyperref}
+\else
+  \usepackage[hypertexnames=false,colorlinks=true,allcolors=black,pdfauthor={David H. Silver},pdftitle={Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents}]{hyperref}
+\fi
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\input{macros}
+\input{numbers}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\emergencystretch=2em
+\graphicspath{{../figures/}}
+
+\title{Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents}
+\ifdefined\anon
+  \author{}
+\else
+  \author{David H. Silver \\[3pt]
+    {\normalsize Remiza, Poughkeepsie, NY, USA} \\[1pt]
+    {\small \texttt{david@remiza.ai} \,\textperiodcentered\, ORCID 0000-0002-3071-304X}}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_rank4_lieb}
+\input{sections/04_cubic_linear_rank}
+\input{sections/05_cubic_modulus_and_spectral}
+\input{sections/06_small_order_base}
+\input{sections/07_verification_and_limitations}
+\input{sections/08_declarations}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

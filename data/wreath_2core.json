@@ -1,0 +1,56 @@
+{
+  "controls": {
+    "AD_3I3_minus_J3": [
+      12,
+      16
+    ],
+    "C4_gap": -193144804114529228688,
+    "POT5_bracket_ok": true,
+    "verdict": "PASS"
+  },
+  "two_core_spectral": {
+    "color_layer_matrices": {
+      "n3": {
+        "neg": 0,
+        "pos": 8,
+        "size": 8,
+        "zero": 0
+      },
+      "n4": {
+        "neg": 0,
+        "pos": 14,
+        "size": 14,
+        "zero": 0
+      },
+      "n5": {
+        "neg": 0,
+        "pos": 19,
+        "size": 20,
+        "zero": 1
+      }
+    },
+    "near_singular_trine_ratio_lt_1_90": true,
+    "oriented_edges_schur_path_checked": 34,
+    "trine_ratio": "9/880",
+    "verdict": "PASS",
+    "w618_sec7_root1_slack_lb_gt_17": true,
+    "w618_sec7_root3_slack_no_tri_dec": "-0.0001196275"
+  },
+  "wreath_sector_b00": {
+    "d_inf_direct_ub_dec": "0.0007279071",
+    "kappa_lt_21_25000": true,
+    "kappa_w702_ub_dec": "0.0008279160",
+    "margin_A": "69/100000000",
+    "margin_B": "21/20000",
+    "rank_jump_diag": [
+      6,
+      6,
+      2,
+      2
+    ],
+    "trine_6x6_spec_verified": true,
+    "verdict": "PASS",
+    "w406_eq27_all_n_ge_2_certified": true,
+    "w601_sector_b00_upgrade_313_500_margin": "67/6250000"
+  }
+}
