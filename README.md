@@ -3,7 +3,7 @@
 Companion code, zero-float Python standard-library verification certificates, generated metrics and tables, publication figures, and modular LaTeX manuscript source for **Permanental dominance for permutation subgroups in rank at most four and for cubic block permanents** by David H. Silver.
 
 - GitHub repository: https://github.com/silverdavi/lieb-rank4-cubic-marcus
-- Zenodo archive: pending `v1.0.0` release
+- Zenodo archive: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25754570.svg)](https://doi.org/10.5281/zenodo.25754570)
 
 ## Main theorems
 
